@@ -1,17 +1,29 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-SQLALCHEMY_DATABASE_URL = f"postgresql+psycopg2://postgres:567234@localhost:5432/hw02"
+load_dotenv()
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL, echo=True, max_overflow=5)
+SQLALCHEMY_DATABASE_URL = (os.getenv("DATABASE_URL") or os.getenv("SQLALCHEMY_DATABASE_URL"))
+
+if not SQLALCHEMY_DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL or SQLALCHEMY_DATABASE_URL environment variable is not set"
+    )
+
+engine = create_engine(
+    SQLALCHEMY_DATABASE_URL,
+    echo=True,
+    pool_pre_ping=True,
+)
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
 class Base(DeclarativeBase):
     pass
 
-
-# Dependency
 def get_db():
     db = SessionLocal()
     try:
