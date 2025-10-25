@@ -32,6 +32,7 @@ starlette = "==0.32.0.post1"
 typing-extensions = "==4.9.0"
 uvicorn = { version = "==0.25.0", extras = ["standard"] }
 psycopg2 = "==2.9.9"
+python-dotenv = "^1.0.0"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
